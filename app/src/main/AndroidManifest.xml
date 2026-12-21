@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <application android:name=".TuneboxApplication" android:label="Tunebox" android:theme="@style/Theme.Tunebox"
+        android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round"
+        android:enableOnBackInvokedCallback="true"
+        android:usesCleartextTraffic="false">
+        <activity android:name=".MainActivity" android:exported="true"
+            android:launchMode="singleTop" android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <service android:name=".player.PlaybackService" android:exported="true"
+            android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
+        </service>
+            <!-- 1.0.2 FIX CRASH LAUNCH: SentryInitProvider auto-init jalan
+             SEBELUM Application dan melempar IllegalArgumentException
+             "DSN is required" karena DSN tidak ada di manifest ->
+             force close instan tiap buka, tanpa laporan. Auto-init
+             dimatikan + provider dihapus; Sentry hanya init manual
+             terbungkus try-catch di CrashReporter. -->
+        <provider android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+        <receiver android:name=".widget.TuneboxWidgetLarge" android:exported="true"
+            android:label="Tunebox Player">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/widget_tunebox_large_info" />
+        </receiver>
+        <receiver android:name=".widget.TuneboxWidgetSmall" android:exported="true"
+            android:label="Tunebox Ringkas">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/widget_tunebox_small_info" />
+        </receiver>
+        <receiver android:name=".widget.WidgetActionReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="id.tunebox.widget.TOGGLE" />
+                <action android:name="id.tunebox.widget.NEXT" />
+                <action android:name="id.tunebox.widget.PREV" />
+                <action android:name="id.tunebox.widget.SHUFFLE" />
+                <action android:name="id.tunebox.widget.REPEAT" />
+                <action android:name="id.tunebox.widget.FAV" />
+            </intent-filter>
+        </receiver>
+        <meta-data android:name="io.sentry.auto-init" android:value="false" />
+        <provider android:name="io.sentry.android.core.SentryInitProvider"
+            android:authorities="${applicationId}.SentryInitProvider"
+            tools:node="remove" />
+        <provider android:name="io.sentry.android.core.SentryPerformanceProvider"
+            android:authorities="${applicationId}.SentryPerformanceProvider"
+            tools:node="remove" />
+    </application>
+</manifest>

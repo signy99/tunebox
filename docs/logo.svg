@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 108 108">
+  <!-- Tunebox app icon: white geometric T on black rounded tile -->
+  <rect width="108" height="108" rx="24" fill="#0B0C0E"/>
+  <path d="M26 30h56v16H26z" fill="#FFFFFF"/>
+  <path d="M66 46L82 30v16z" fill="#D9DEE3"/>
+  <path d="M62 49v23L50 84H40V65z" fill="#FFFFFF"/>
+</svg>

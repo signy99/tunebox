@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#08131f"/><stop offset=".5" stop-color="#0e2a33"/><stop offset="1" stop-color="#2b1d0a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd97a"/><stop offset=".6" stop-color="#f6c453"/><stop offset="1" stop-color="#ff8a5c"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="400" fill="url(#bg)"/>
+  <circle cx="1120" cy="40" r="240" fill="#f6c453" opacity=".10"/>
+  <circle cx="120" cy="380" r="200" fill="#2dd4bf" opacity=".10"/>
+  <!-- logo tile: Tunebox app icon -->
+  <g transform="translate(84,72)">
+    <rect width="256" height="256" rx="57" fill="#0B0C0E"/>
+    <g transform="scale(2.37037)">
+      <path d="M26 30h56v16H26z" fill="#FFFFFF"/>
+      <path d="M66 46L82 30v16z" fill="#D9DEE3"/>
+      <path d="M62 49v23L50 84H40V65z" fill="#FFFFFF"/>
+    </g>
+  </g>
+  <text x="392" y="168" font-family="Segoe UI,Arial,sans-serif" font-size="104" font-weight="800" fill="#ffffff">Tunebox</text>
+  <text x="396" y="232" font-family="Segoe UI,Arial,sans-serif" font-size="40" font-weight="700" fill="url(#gold)">Android Music Player · Opus Player</text>
+  <text x="396" y="290" font-family="Segoe UI,Arial,sans-serif" font-size="29" fill="#d7e3ea">Highest-quality Opus, live lyrics on your widget,</text>
+  <text x="396" y="332" font-family="Segoe UI,Arial,sans-serif" font-size="29" fill="#d7e3ea">no ads, no account, no paywall.</text>
+</svg>

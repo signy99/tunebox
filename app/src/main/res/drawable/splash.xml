@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Splash 1.0.1: T geometri putih (standar vector Adobe: siluet
+     bersih, sambungan rapi, terbaca kecil) di hitam elegan.
+     Equalizer warna-warni lama dihapus total. Animasi masuk ada di
+     Compose SplashScreen; drawable ini latar window sebelum frame
+     pertama + splash Android 12+. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape android:shape="rectangle">
+        <solid android:color="#0B0D0F"/>
+    </shape></item>
+    <item android:width="120dp" android:height="120dp" android:gravity="center"
+        android:drawable="@drawable/ic_launcher_foreground"/>
+</layer-list>

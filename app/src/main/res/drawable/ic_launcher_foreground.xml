@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- T geometris opsi F persis (boss 18 Des 2026), PUTIH flat:
+     palang atas lebar, sudut kanan atas terlipat diagonal,
+     batang bawah miring geometris terpisah celah diagonal. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- palang atas -->
+    <path android:pathData="M26,30 L82,30 L82,46 L26,46 Z"
+        android:fillColor="#FFFFFF"/>
+    <!-- lipatan diagonal kanan atas -->
+    <path android:pathData="M66,46 L82,30 L82,46 Z"
+        android:fillColor="#D9DEE3"/>
+    <!-- batang miring -->
+    <path android:pathData="M62,49 L62,72 L50,84 L40,84 L40,65 Z"
+        android:fillColor="#FFFFFF"/>
+</vector>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_channel_name">Pemutaran Tunebox</string>
+    <string name="widget_large_desc">Player Tunebox besar dengan badge kualitas audio</string>
+    <string name="widget_small_desc">Player Tunebox ringkas</string>
+</resources>

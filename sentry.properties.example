@@ -1,0 +1,3 @@
+# Opsional. Salin menjadi sentry.properties (jangan di-commit) bila ingin
+# mengaktifkan laporan crash Sentry dengan persetujuan pengguna.
+sentry.dsn=

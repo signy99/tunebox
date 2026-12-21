@@ -1,0 +1,13 @@
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+*.apk
+*.aab
+*.log
+update-site/
+mockup-revisi/
+icon-options/
+*.zip
+signing/
